@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- PHP: sign-in check happens in auth.js by calling session.php (401 sends the user to index.html).
+     If you prefer server-side templating, rename to app.php and put require_login_page(); at the top. -->
+<meta charset="UTF-8">
+<title>International Delhi Public School | ERP</title>
+<link rel="icon" href="IDPS_logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-w-[1180px]">
+  <div id="veil" class="fixed inset-0 z-40 bg-forest-950/40 backdrop-blur-[2px] opacity-0 pointer-events-none"></div>
+
+  <aside class="fixed inset-y-0 left-0 z-30 w-[270px] flex flex-col bg-gradient-to-b from-forest-900 to-forest-950 text-white">
+    <div class="flex items-center gap-3 px-6 h-24 shrink-0">
+      <div class="w-12 h-12 rounded-xl overflow-hidden bg-white grid place-items-center shrink-0"><img src="IDPS_logo.png" alt="IDPS" class="w-11 h-11 object-contain"></div>
+      <div class="leading-tight"><p class="font-display font-semibold">IDPS</p><p class="text-xs text-forest-200">ERP portal</p></div>
+    </div>
+    <nav id="nav" class="relative flex-1 overflow-y-auto px-4 pb-4"></nav>
+    <div class="m-4 p-3 rounded-2xl bg-white/[.07] flex items-center gap-3">
+      <div id="avatar" class="w-10 h-10 rounded-full bg-gold-400 text-forest-950 grid place-items-center font-bold shrink-0"></div>
+      <div class="min-w-0 flex-1"><!-- PHP: <?= e($u['name']) ?> / <?= e($u['email']) ?> (filled from session.php) --><p id="uName" class="text-sm font-semibold truncate"></p><p id="uEmail" class="text-xs text-forest-200 truncate"></p></div>
+      <button id="logout" aria-label="Log out" class="p-2 rounded-lg text-forest-200 hover:text-white hover:bg-white/10 transition duration-300"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+    </div>
+  </aside>
+
+  <div class="ml-[270px] min-h-screen">
+    <header class="sticky top-0 z-20 h-20 px-10 flex items-center gap-3 bg-paper/80 backdrop-blur-xl border-b border-slate-200/60">
+      <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-800 text-gold-300 text-sm font-semibold"><i data-lucide="calendar-days" class="w-4 h-4"></i><span id="ay"></span></span>
+      <div class="ml-auto flex items-center gap-3">
+        <span id="today" class="text-sm text-slate-500"></span>
+        <span id="roleBadge" class="badge bg-gold-300/50 text-forest-900 !px-3.5 !py-1.5 !text-sm"></span>
+      </div>
+    </header>
+    <main id="view" class="p-10" style="max-width:2400px"></main>
+  </div>
+
+  <aside id="drawer" class="fixed top-0 right-0 z-50 h-full w-[440px] bg-paper shadow-2xl flex flex-col translate-x-full">
+    <div class="h-20 px-6 flex items-center justify-between border-b border-slate-200"><h3 id="drawerTitle" class="font-display text-xl font-semibold"></h3><button id="drawerClose" aria-label="Close" class="p-2 rounded-lg hover:bg-forest-100 transition duration-300"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+    <form id="drawerForm" class="flex-1 overflow-y-auto p-6 space-y-4"></form>
+    <div id="drawerFoot" class="p-6 border-t border-slate-200 flex gap-3"><button type="button" id="drawerCancel" class="btn btn-line flex-1 h-12">Cancel</button><button type="button" id="drawerSave" class="btn btn-dark flex-1 h-12">Save</button></div>
+  </aside>
+
+  <div id="modal" class="fixed inset-0 z-[55] items-center justify-center bg-forest-950/45 backdrop-blur-[2px]"><div id="modalBox" class="relative w-[580px] max-h-[88vh] overflow-y-auto rounded-3xl bg-paper shadow-2xl"></div></div>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] px-5 py-3 rounded-2xl bg-forest-900 text-white shadow-2xl flex items-center gap-3 translate-y-24 opacity-0"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400"></i><span id="toastTxt"></span></div>
+
+<script src="jquery.min.js"></script>
+<script src="lucide.min.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="mock.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
